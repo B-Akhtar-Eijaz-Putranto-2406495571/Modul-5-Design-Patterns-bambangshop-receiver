@@ -66,7 +66,7 @@ You can install Postman via this website: https://www.postman.com/downloads/
     -   [✓] Commit: `Create Notification database and Notification repository struct skeleton.`
     -   [✓] Commit: `Implement add function in Notification repository.`
     -   [✓] Commit: `Implement list_all_as_string function in Notification repository.`
-    -   [ ] Write answers of your learning module's "Reflection Subscriber-1" questions in this README.
+    -   [✓] Write answers of your learning module's "Reflection Subscriber-1" questions in this README.
 -   **STAGE 3: Implement services and controllers**
     -   [ ] Commit: `Create Notification service struct skeleton.`
     -   [ ] Commit: `Implement subscribe function in Notification service.`
@@ -85,5 +85,8 @@ This is the place for you to write reflections:
 ### Mandatory (Subscriber) Reflections
 
 #### Reflection Subscriber-1
+1. RwLock diperlukan untuk kasus ini karena kita ingin memungkinkan beberapa thread untuk membaca data secara bersamaan tanpa saling mengunci satu sama lain, sementara hanya satu thread yang dapat menulis data pada suatu waktu. Jika kita menggunakan Mutex saja, maka setiap operasi baca atau tulis akan mengunci seluruh data, yang dapat menyebabkan bottleneck dan mengurangi performa aplikasi, terutama jika ada banyak operasi baca yang terjadi secara bersamaan. Dengan RwLock, kita dapat meningkatkan efisiensi aplikasi dengan memungkinkan banyak thread untuk membaca data secara bersamaan, sementara tetap menjaga konsistensi data saat ada operasi tulis.
+
+2. Rust tidak membebaskan mutasi variabel statis seperti Java karena Rust memiliki model kepemilikan dan borrowing yang ketat untuk memastikan keamanan memori. Variabel statis di Rust harus diinisialisasi pada waktu kompilasi, dan mereka tidak dapat diubah setelah inisialisasi. Ini berarti bahwa variabel statis harus memiliki nilai yang tetap selama runtime, yang memungkinkan Rust untuk menjamin keamanan memori tanpa perlu mekanisme penguncian tambahan seperti yang digunakan dalam Java. Dengan menggunakan lazy_static, kita dapat menginisialisasi variabel statis dengan nilai yang hanya diketahui pada waktu runtime, sambil tetap menjaga keamanan memori dan konsistensi data.
 
 #### Reflection Subscriber-2
